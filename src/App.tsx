@@ -3976,18 +3976,32 @@ export default function App() {
           <div className="flex bg-[#221e28] p-1 rounded-full border border-white/5 shadow-inner">
             <button 
               onClick={() => setAzoraSource('azora')}
-              className={`px-3 py-1 rounded-full text-[10px] md:text-xs font-bold transition-all cursor-pointer ${
-                azoraSource === 'azora' ? 'bg-primary text-on-primary shadow' : 'text-outline hover:text-white'
+              className={`relative px-3 py-1 rounded-full text-[10px] md:text-xs font-bold transition-colors cursor-pointer z-10 ${
+                azoraSource === 'azora' ? 'text-on-primary' : 'text-outline hover:text-white'
               }`}
             >
+              {azoraSource === 'azora' && (
+                <motion.div
+                  layoutId="sourceTabActive"
+                  className="absolute inset-0 bg-primary rounded-full shadow-md -z-10"
+                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                />
+              )}
               أزورا مون 🌙
             </button>
             <button 
               onClick={() => setAzoraSource('local')}
-              className={`px-3 py-1 rounded-full text-[10px] md:text-xs font-bold transition-all cursor-pointer ${
-                azoraSource === 'local' ? 'bg-primary text-on-primary shadow' : 'text-outline hover:text-white'
+              className={`relative px-3 py-1 rounded-full text-[10px] md:text-xs font-bold transition-colors cursor-pointer z-10 ${
+                azoraSource === 'local' ? 'text-on-primary' : 'text-outline hover:text-white'
               }`}
             >
+              {azoraSource === 'local' && (
+                <motion.div
+                  layoutId="sourceTabActive"
+                  className="absolute inset-0 bg-primary rounded-full shadow-md -z-10"
+                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                />
+              )}
               المحلية 🔮
             </button>
           </div>
@@ -4100,11 +4114,19 @@ export default function App() {
           </div>
         </header>
 
+        <AnimatePresence mode="wait">
         {/* ----------------------------------------------------
             TAB 1: HOME SCREEN
            ---------------------------------------------------- */}
         {currentTab === 'home' && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8 animate-in fade-in duration-300">
+          <motion.div 
+            key="home"
+            initial={{ opacity: 0, y: 15 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            exit={{ opacity: 0, y: -15 }} 
+            transition={{ type: 'spring', stiffness: 260, damping: 20 }} 
+            className="space-y-8"
+          >
             
             {/* Dynamic Recommended Hero Banner from Azora API */}
             {(() => {
@@ -4128,7 +4150,7 @@ export default function App() {
                       className="absolute inset-0 w-full h-full"
                     >
                       <img 
-                        className="w-full h-full object-cover transform scale-100 group-hover:scale-[1.02] transition-transform duration-700 brightness-[0.5]" 
+                        className="w-full h-full object-cover object-[center_20%] transform scale-100 group-hover:scale-[1.02] transition-transform duration-700 brightness-[0.5]" 
                         src={bannerCover} 
                         alt={title} 
                         referrerPolicy="no-referrer"
@@ -4809,7 +4831,14 @@ export default function App() {
             TAB 2: SEARCH SCREEN
            ---------------------------------------------------- */}
         {currentTab === 'search' && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="px-4 py-4 space-y-6 animate-in fade-in duration-300">
+          <motion.div 
+            key="search"
+            initial={{ opacity: 0, y: 15 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            exit={{ opacity: 0, y: -15 }} 
+            transition={{ type: 'spring', stiffness: 260, damping: 20 }} 
+            className="px-4 py-4 space-y-6"
+          >
             
             {/* Immersive Search input bar */}
             <div className="relative">
@@ -5084,7 +5113,14 @@ export default function App() {
           });
 
           return (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="px-4 py-4 space-y-6 animate-in fade-in duration-300">
+            <motion.div 
+              key="library"
+              initial={{ opacity: 0, y: 15 }} 
+              animate={{ opacity: 1, y: 0 }} 
+              exit={{ opacity: 0, y: -15 }} 
+              transition={{ type: 'spring', stiffness: 260, damping: 20 }} 
+              className="px-4 py-4 space-y-6"
+            >
               <div className="flex justify-between items-center bg-[#15121b] p-4 rounded-2xl border border-white/5 shadow-md">
                 <div className="flex flex-col">
                   <span className="text-xs text-outline">مكتبة القراءة الشخصية</span>
@@ -5097,18 +5133,32 @@ export default function App() {
               <div className="flex bg-[#221e28] p-1 rounded-2xl border border-white/5 shadow-inner">
                 <button 
                   onClick={() => setLibraryTab('favorites')}
-                  className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all text-center cursor-pointer ${
-                    libraryTab === 'favorites' ? 'bg-primary text-on-primary shadow' : 'text-outline hover:text-white'
+                  className={`relative flex-1 py-2.5 rounded-xl text-xs font-bold transition-colors text-center cursor-pointer z-10 ${
+                    libraryTab === 'favorites' ? 'text-on-primary' : 'text-outline hover:text-white'
                   }`}
                 >
+                  {libraryTab === 'favorites' && (
+                    <motion.div
+                      layoutId="libraryTabActive"
+                      className="absolute inset-0 bg-primary rounded-xl shadow-md -z-10"
+                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                    />
+                  )}
                   سلسلاتي المفضلة ❤️
                 </button>
                 <button 
                   onClick={() => setLibraryTab('downloads')}
-                  className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all text-center cursor-pointer ${
-                    libraryTab === 'downloads' ? 'bg-primary text-on-primary shadow' : 'text-outline hover:text-white'
+                  className={`relative flex-1 py-2.5 rounded-xl text-xs font-bold transition-colors text-center cursor-pointer z-10 ${
+                    libraryTab === 'downloads' ? 'text-on-primary' : 'text-outline hover:text-white'
                   }`}
                 >
+                  {libraryTab === 'downloads' && (
+                    <motion.div
+                      layoutId="libraryTabActive"
+                      className="absolute inset-0 bg-primary rounded-xl shadow-md -z-10"
+                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                    />
+                  )}
                   تحميلاتي الأوفلاين 📥 ({downloadedChapters.length})
                 </button>
               </div>
@@ -5378,7 +5428,14 @@ export default function App() {
             TAB 4: CONFIGURATION & SETTINGS
            ---------------------------------------------------- */}
         {currentTab === 'settings' && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="px-4 py-4 space-y-6 animate-in fade-in duration-300 font-body-md">
+          <motion.div 
+            key="settings"
+            initial={{ opacity: 0, y: 15 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            exit={{ opacity: 0, y: -15 }} 
+            transition={{ type: 'spring', stiffness: 260, damping: 20 }} 
+            className="px-4 py-4 space-y-6 font-body-md"
+          >
             
             {/* Setting Title header */}
             <div className="flex items-center gap-3 p-4 rounded-xl bg-[#221e28] border border-white/5">
@@ -5480,6 +5537,7 @@ export default function App() {
             </button>
           </motion.div>
         )}
+        </AnimatePresence>
 
         {/* ----------------------------------------------------
             BOTTOM APP NAVIGATION SHEET (GLASSMORPHIC CHROME)
