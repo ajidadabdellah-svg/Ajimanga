@@ -1,0 +1,6 @@
+{
+  "name": "AjiManga",
+  "description": "منصة متميزة وأنيقة لقراءة المانجا والمانهوا باللغة العربية، مدعومة بمرافق ورفيق ذكاء اصطناعي تفاعلي وميزات تخصيص مذهلة للرؤية الليلية المستمرة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

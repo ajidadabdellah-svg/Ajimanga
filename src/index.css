@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+/* Custom hide scrollbars */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Glassmorphism panel styling */
+.glass-panel {
+  background: rgba(21, 18, 27, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-nav {
+  background: rgba(21, 18, 27, 0.45);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hero Background linear fade */
+.hero-gradient {
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 60%, #000000 100%);
+}
+
+.details-hero-gradient {
+  background: linear-gradient(180deg, transparent 0%, rgba(21, 18, 27, 0.8) 60%, #15121b 100%);
+}
+
+.manga-card-gradient {
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 40%, transparent 100%);
+}
+
+/* Eye Comfort overlay warmth */
+.eye-comfort-overlay {
+  pointer-events: none;
+  background-color: rgba(255, 140, 0, 0.08); /* amber warmth tint */
+  mix-blend-mode: multiply;
+  transition: opacity 0.4s ease;
+}
+
+/* Smooth active button transition scale */
+.active-press:active {
+  transform: scale(0.96);
+  transition: transform 0.1s ease;
+}
+
+/* Custom webtoon scroll viewport styling */
+.manga-scroll-container::-webkit-scrollbar {
+  width: 6px;
+}
+.manga-scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.manga-scroll-container::-webkit-scrollbar-thumb {
+  background: #7c3aed;
+  border-radius: 9999px;
+}
